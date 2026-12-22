@@ -46,7 +46,7 @@ class TestProjectTaskPullRequest(TransactionCase):
     def test_write_allowed_when_allowed(self):
         self.task_1.write({'stage_id': 3, })
         self.task_1.refresh()
-        self.assertEquals(3, self.task_1.stage_id.id)
+        self.assertEqual(3, self.task_1.stage_id.id)
 
     def test_write_not_allowed_without_pr(self):
         with self.assertRaises(ValidationError):
@@ -59,4 +59,4 @@ class TestProjectTaskPullRequest(TransactionCase):
     def test_write_allowed_with_pr(self):
         self.task_3.write({'stage_id': 6, })
         self.task_3.refresh()
-        self.assertEquals(6, self.task_3.stage_id.id)
+        self.assertEqual(6, self.task_3.stage_id.id)
